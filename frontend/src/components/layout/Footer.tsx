@@ -1,11 +1,9 @@
 'use client'
-// components/layout/Footer.tsx
 interface FooterProps { lastUpdated: string; faultCount: number; uptime: number }
 
 export default function Footer({ lastUpdated, faultCount, uptime }: FooterProps) {
   const fmt = lastUpdated ? new Date(lastUpdated).toLocaleTimeString('en-GB') : '--:--:--'
 
-  // FIX: guard NaN/undefined for uptime and faultCount
   const safeUptime     = (typeof uptime === 'number' && isFinite(uptime)) ? uptime : 0
   const safeFaultCount = (typeof faultCount === 'number' && isFinite(faultCount)) ? faultCount : 0
 

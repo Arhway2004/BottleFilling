@@ -1,4 +1,3 @@
-// store/systemStore.ts
 import { SystemState, HistoryData } from '@/types/system'
 
 const HISTORY_SIZE = 60

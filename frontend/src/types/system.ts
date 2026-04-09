@@ -1,26 +1,19 @@
-// types/system.ts
-
 export interface SystemState {
-  // Inputs
   systemRunning:    boolean
   fault:            boolean
   emergencyStop:    boolean
   bottlePresent:    boolean
   bottlePositioned: boolean
-  // Process flags
   fillEnable:       boolean
   fillingComplete:  boolean
   runLatch:         boolean
   conveyorMotor:    boolean
-  // Outputs
   valveOn:          boolean
   greenLED:         boolean
   yellowLED:        boolean
   redLED:           boolean
   buzzer:           boolean
-  // Counter
   bottleCounter:    number
-  // Meta
   faultCount:       number
   uptime:           number
   lastUpdated:      string

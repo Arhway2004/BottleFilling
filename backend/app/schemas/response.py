@@ -1,10 +1,5 @@
-# app/schemas/response.py
-
 from pydantic import BaseModel
 from typing import Optional, List, Any, Dict
-
-
-# ── Response models ──────────────────────────────────────────
 
 class TimeValue(BaseModel):
     time: str
@@ -35,9 +30,6 @@ class SystemStateResponse(BaseModel):
     uptime:           Optional[int]   = None
     lastUpdated:      Optional[str]   = None
 
-
-# ── Request models ───────────────────────────────────────────
-
 class SystemDataIn(BaseModel):
     """Body that ESP32 POSTs every 1 second"""
     systemRunning:    Optional[bool]  = None
@@ -61,4 +53,4 @@ class SystemDataIn(BaseModel):
 
 class ControlActionIn(BaseModel):
     """Body for dashboard control buttons"""
-    action: str  # start | stop | reset | estop | counterReset
+    action: str

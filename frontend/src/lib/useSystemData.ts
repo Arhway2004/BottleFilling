@@ -1,5 +1,4 @@
 'use client'
-// lib/useSystemData.ts
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { SystemState, HistoryData } from '@/types/system'

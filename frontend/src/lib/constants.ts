@@ -1,4 +1,3 @@
-// lib/constants.ts
 import { IODefinition, FlowStep } from '@/types/system'
 
 export const IO_DEFINITIONS: IODefinition[] = [

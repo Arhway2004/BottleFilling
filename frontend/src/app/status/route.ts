@@ -1,7 +1,3 @@
-// src/app/api/status/route.ts
-//
-// BUG FIX: Proxies to FastAPI /status instead of reading from disconnected store.
-
 import { NextResponse } from 'next/server'
 
 const BACKEND = process.env.BACKEND_URL ?? 'http://localhost:8000'

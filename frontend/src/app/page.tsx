@@ -1,5 +1,4 @@
 'use client'
-// app/page.tsx
 
 import Navbar        from '@/components/layout/Navbar'
 import RowHeader     from '@/components/layout/RowHeader'
@@ -26,8 +25,6 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#0d1017]">
-
-      {/* Single combined HMI header — identity + all controls */}
       <Navbar
         connected={connected}
         simRunning={simRunning}
@@ -38,12 +35,8 @@ export default function DashboardPage() {
       />
 
       <main className="flex-1 px-3 pt-3 pb-8 overflow-x-hidden">
-
-        {/* ── PROCESS FLOW ── */}
         <RowHeader title="Process Flow" meta="Ladder Rung Trace · R1 → R15" />
         <FlowBar data={data} />
-
-        {/* ── SYSTEM STATUS ── */}
         <RowHeader title="System Status" meta="Stat panels · Value mappings · 1=ON  0=OFF" />
         <div className="grid grid-cols-5 gap-2 mb-2 max-[1200px]:grid-cols-3 max-[700px]:grid-cols-2">
 
@@ -80,7 +73,6 @@ export default function DashboardPage() {
             onClick={() => data.emergencyStop ? sendControl('reset') : sendControl('estop')}
           />
 
-          {/* Gauge — spans 2 cols */}
           <div className="col-span-2 max-[700px]:col-span-2">
             <GaugePanel
               value={data.bottleCounter}
@@ -89,7 +81,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* ── SENSORS & FILL ── */}
         <RowHeader title="Sensors & Fill Process" meta="Stat panels · Icon overrides · Boolean 1/0" />
         <div className="grid grid-cols-4 gap-2 mb-2 max-[1100px]:grid-cols-2 max-[500px]:grid-cols-1">
 
@@ -140,7 +131,6 @@ export default function DashboardPage() {
           />
         </div>
 
-        {/* ── INDICATORS & IO ── */}
         <RowHeader title="Indicators & I/O Monitor" meta="LED tower · Buzzer · Variable address table" />
         <div
           className="grid gap-2 mb-2"
@@ -155,7 +145,6 @@ export default function DashboardPage() {
           <BuzzerPanel active={data.buzzer} />
         </div>
 
-        {/* ── HISTORY ── */}
         <RowHeader title="History" meta="Time series · /api/history · Auto-refresh 4s" />
         <HistoryCharts history={history} />
 

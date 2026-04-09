@@ -1,5 +1,4 @@
 'use client'
-// components/panels/StatPanel.tsx
 import Panel from './Panel'
 import { LucideIcon } from 'lucide-react'
 

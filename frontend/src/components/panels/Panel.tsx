@@ -1,5 +1,4 @@
 'use client'
-// components/panels/Panel.tsx
 import { MoreHorizontal } from 'lucide-react'
 
 interface PanelProps {

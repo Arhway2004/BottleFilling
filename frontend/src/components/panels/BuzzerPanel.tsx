@@ -1,5 +1,4 @@
 'use client'
-// components/panels/BuzzerPanel.tsx
 import Panel from './Panel'
 import { Bell, BellOff } from 'lucide-react'
 

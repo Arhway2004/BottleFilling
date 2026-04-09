@@ -1,5 +1,4 @@
 'use client'
-// components/layout/RowHeader.tsx
 import { ChevronDown } from 'lucide-react'
 interface RowHeaderProps { title: string; meta?: string }
 export default function RowHeader({ title, meta }: RowHeaderProps) {

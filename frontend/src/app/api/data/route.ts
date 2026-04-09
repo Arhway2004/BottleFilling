@@ -1,11 +1,3 @@
-// src/app/api/data/route.ts
-//
-// BUG FIX (critical): Previously this route used an in-process store that was
-// completely disconnected from the FastAPI backend. The ESP32 posts to FastAPI
-// on port 8000, but the dashboard was reading from the Next.js store on port
-// 3000 — two separate state stores that never synced. Fix: proxy all requests
-// to the FastAPI backend using BACKEND_URL env var.
-
 import { NextRequest, NextResponse } from 'next/server'
 
 const BACKEND = process.env.BACKEND_URL ?? 'http://localhost:8000'

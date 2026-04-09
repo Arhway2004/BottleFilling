@@ -1,5 +1,3 @@
-# app/api/routes.py
-
 from fastapi import APIRouter
 from app.services import influx_service
 

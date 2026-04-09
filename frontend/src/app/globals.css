@@ -8,7 +8,6 @@ html, body { background: #111217; color: #d0d7de; font-family: 'Inter', sans-ser
 ::-webkit-scrollbar-thumb { background: #2c3239; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #34404a; }
 
-/* Responsive indicator grid */
 @media (max-width: 900px) {
   .indicators-grid { grid-template-columns: 1fr !important; }
 }

@@ -1,5 +1,3 @@
-# app/services/influx_service.py
-
 from influxdb_client import InfluxDBClient, Point, WritePrecision
 from influxdb_client.client.write_api import SYNCHRONOUS
 from app.core.config import settings
@@ -8,12 +6,6 @@ from typing import Any, Dict, List
 import logging
 
 logger = logging.getLogger(__name__)
-
-# ── Client setup ─────────────────────────────────────────────
-# BUG FIX: previously the InfluxDBClient was constructed at module import time.
-# If the constructor raised (e.g. bad URL, missing dependency, network issue),
-# uvicorn would report "Could not import module app.main" — masking the real
-# error. Client is now initialised lazily on first use via _get_clients().
 
 _client    = None
 _query_api = None
@@ -39,9 +31,6 @@ def _get_clients():
         logger.warning(f"InfluxDB init failed: {e}")
         _client = _query_api = _write_api = None
     return _query_api, _write_api
-
-
-# ── Queries ──────────────────────────────────────────────────
 
 def query_latest_state() -> Dict[str, Any]:
     """
@@ -142,9 +131,6 @@ def query_history(fields: List[str] = None, minutes: int = 30) -> Dict[str, Any]
     except Exception as e:
         logger.error(f"query_history error: {e}")
         return {"timestamps": [], "bottleCounter": [], "valveOn": [], "fault": [], "systemRunning": []}
-
-
-# ── Writes ───────────────────────────────────────────────────
 
 def write_system_state(data: Dict[str, Any]) -> bool:
     """

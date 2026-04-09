@@ -1,8 +1,3 @@
-// src/app/api/control/route.ts
-//
-// BUG FIX (critical): Same disconnected-store bug as /api/data.
-// Now proxies control actions to the FastAPI backend.
-
 import { NextRequest, NextResponse } from 'next/server'
 
 const BACKEND = process.env.BACKEND_URL ?? 'http://localhost:8000'

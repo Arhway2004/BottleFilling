@@ -1,5 +1,4 @@
 'use client'
-// components/panels/IOTablePanel.tsx
 import Panel from './Panel'
 import { SystemState } from '@/types/system'
 import { IO_DEFINITIONS } from '@/lib/constants'
@@ -35,9 +34,6 @@ export default function IOTablePanel({ data }: { data: SystemState }) {
             {IO_DEFINITIONS.map(def => {
               const raw   = data[def.key]
               const isNum = def.type === 'CTU' || def.type === 'INT'
-
-              // FIX: guard NaN/undefined for numeric fields (bottleCounter arrives
-              // as NaN from InfluxDB when no data has been written yet)
               const safeNum = isNum
                 ? (typeof raw === 'number' && isFinite(raw as number) ? raw as number : 0)
                 : raw

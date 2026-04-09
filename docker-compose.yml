@@ -1,15 +1,4 @@
-# docker-compose.yml
-# Bottle Filling System — Full Stack
-#
-# Services:
-#   frontend  → Next.js dashboard  → http://localhost:3000
-#   backend   → FastAPI backend    → http://localhost:8000
-#   influxdb  → InfluxDB v2        → http://localhost:8086
-#
-# ESP32 sends to: http://YOUR_HOST_IP:8000/data
-
 services:
-  # ── InfluxDB ─────────────────────────────────────────────────
   influxdb:
     image: influxdb:2.8
     restart: unless-stopped
@@ -30,7 +19,6 @@ services:
       timeout: 5s
       retries: 5
 
-  # ── FastAPI Backend ───────────────────────────────────────────
   backend:
     build:
       context: ./backend
@@ -39,7 +27,6 @@ services:
     ports:
       - "8000:8000"
     environment:
-      # BUG FIX: variable names now match what config.py reads (INFLUX_* not INFLUXDB_*)
       INFLUX_URL:    http://influxdb:8086
       INFLUX_TOKEN:  my-super-secret-token
       INFLUX_ORG:    myorg
@@ -48,13 +35,11 @@ services:
       influxdb:
         condition: service_healthy
     healthcheck:
-      # BUG FIX: was /health — FastAPI only exposes /hello as health probe
-      test: ["CMD", "curl", "-f", "http://localhost:8000/hello"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/hello')"]
       interval: 10s
       timeout: 5s
       retries: 5
 
-  # ── Next.js Frontend ─────────────────────────────────────────
   frontend:
     build:
       context: ./frontend
@@ -63,7 +48,6 @@ services:
     ports:
       - "3000:3000"
     environment:
-      # BUG FIX: Next.js API routes now proxy to backend using this URL
       BACKEND_URL: http://backend:8000
       NODE_ENV:    production
     depends_on:

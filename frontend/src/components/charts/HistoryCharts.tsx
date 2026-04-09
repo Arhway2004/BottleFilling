@@ -1,5 +1,4 @@
 'use client'
-// components/charts/HistoryCharts.tsx
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import Panel from '@/components/panels/Panel'
 import { HistoryData } from '@/types/system'

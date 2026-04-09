@@ -1,6 +1,4 @@
 'use client'
-// components/layout/Navbar.tsx
-// Industrial HMI top bar — operator-focused, no Grafana chrome
 
 import {
   Play, Square, Zap, RotateCcw, RefreshCw,
@@ -26,14 +24,8 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 select-none">
-
-      {/* ── Accent stripe ── */}
       <div className="h-[3px] bg-gradient-to-r from-transparent via-[#22c55e] to-transparent" />
-
-      {/* ── Main HMI bar ── */}
       <div className="h-14 bg-[#0d1017] border-b border-[#1a2330] flex items-center px-5 gap-4">
-
-        {/* LEFT — System identity */}
         <div className="flex items-center gap-3 flex-shrink-0">
           <div className="w-9 h-9 rounded bg-[#141c28] border border-[#1e2d3d] flex items-center justify-center">
             <Factory size={18} className="text-[#4a9eff]" strokeWidth={1.5} />
@@ -52,10 +44,7 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* Separator */}
         <div className="h-8 w-px bg-[#1a2330] mx-1 flex-shrink-0" />
-
-        {/* LIVE badge */}
         <div className={`flex items-center gap-2 px-3 py-1.5 rounded border flex-shrink-0 transition-all
           ${connected
             ? 'bg-[rgba(34,197,94,0.08)] border-[rgba(34,197,94,0.25)] text-[#22c55e]'
@@ -71,24 +60,16 @@ export default function Navbar({
           </span>
         </div>
 
-        {/* Clock */}
         <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#2e3d4d] flex-shrink-0">
           <Clock size={11} />
           <span>{timeStr}</span>
         </div>
 
-        {/* Spacer */}
         <div className="flex-1 min-w-0" />
-
-        {/* RIGHT — Operator controls */}
         <div className="flex items-center gap-2 flex-shrink-0">
-
-          {/* Refresh */}
           <GhostBtn icon={<RefreshCw size={13}/>} label="Refresh" onClick={onRefresh} title="Poll /api/data now" />
 
           <div className="h-7 w-px bg-[#1a2330]" />
-
-          {/* START */}
           <CtrlBtn
             icon={<Play size={13} fill="currentColor"/>}
             label="Start"
@@ -97,7 +78,6 @@ export default function Navbar({
             title="Start system — energises RunLatch"
           />
 
-          {/* STOP */}
           <CtrlBtn
             icon={<Square size={12} fill="currentColor"/>}
             label="Stop"
@@ -106,7 +86,6 @@ export default function Navbar({
             title="Stop system — de-energises RunLatch"
           />
 
-          {/* E-STOP — red, larger, visually dominant */}
           <button
             onClick={() => onControl('estop')}
             title="Emergency Stop — immediately sets Fault latch"
@@ -116,7 +95,6 @@ export default function Navbar({
             E-STOP
           </button>
 
-          {/* RESET */}
           <CtrlBtn
             icon={<RotateCcw size={13}/>}
             label="Reset"
@@ -127,7 +105,6 @@ export default function Navbar({
 
           <div className="h-7 w-px bg-[#1a2330]" />
 
-          {/* SIMULATE */}
           <button
             onClick={onSimulate}
             disabled={simRunning}
@@ -144,8 +121,6 @@ export default function Navbar({
 
         </div>
       </div>
-
-      {/* ── Status ticker bar ── */}
       <div className="h-6 bg-[#080c10] border-b border-[#131c26] flex items-center px-5 gap-5 overflow-hidden">
         <Ticker label="SYSTEM"   value={connected ? 'ONLINE' : 'OFFLINE'}  ok={connected} />
         <Sep />
@@ -166,8 +141,6 @@ export default function Navbar({
     </header>
   )
 }
-
-/* ── Internal helpers ── */
 
 function CtrlBtn({ icon, label, onClick, cls, title }: {
   icon: React.ReactNode; label: string; onClick: () => void; cls: string; title?: string

@@ -1,11 +1,9 @@
 'use client'
-// components/panels/GaugePanel.tsx
 import Panel from './Panel'
 import { CTU0_PV } from '@/lib/constants'
 import { Hash } from 'lucide-react'
 
 export default function GaugePanel({ value, onReset }: { value: number; onReset?: () => void }) {
-  // FIX: guard against NaN / undefined from InfluxDB returning no data yet
   const safeValue = (typeof value === 'number' && isFinite(value)) ? value : 0
 
   const pct    = Math.min(safeValue / CTU0_PV, 1)
@@ -25,16 +23,13 @@ export default function GaugePanel({ value, onReset }: { value: number; onReset?
               <stop offset="100%" stopColor="#f2cc0c"/>
             </linearGradient>
           </defs>
-          {/* Track */}
           <path d="M18,100 A82,82 0 0,1 182,100" fill="none" stroke="#2c3239" strokeWidth="12" strokeLinecap="round"/>
-          {/* Value arc */}
           <path d="M18,100 A82,82 0 0,1 182,100" fill="none"
             stroke={pct > 0 ? 'url(#gaugeGrad)' : '#2c3239'}
             strokeWidth="12" strokeLinecap="round"
             strokeDasharray={total} strokeDashoffset={offset}
             style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.4,0,0.2,1)' }}
           />
-          {/* Center big number */}
           <text x="100" y="84" fill={arcColor} fontSize="32" fontFamily="'Roboto Mono',monospace"
             fontWeight="300" textAnchor="middle" style={{ transition: 'fill 0.3s' }}>
             {safeValue}
